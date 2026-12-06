@@ -1,0 +1,8 @@
+## master
+ M .gitignore
+D  frontend/tsconfig.app.tsbuildinfo
+D  frontend/tsconfig.node.tsbuildinfo
+D  frontend/vite.config.d.ts
+D  frontend/vite.config.js
+?? evidence/handson-05/git_evidence.txt
+5e9da80 Capstone Hands-on 5: Advanced FastAPI and React dashboard

@@ -1,0 +1,5 @@
+466908a Capstone Hands-on 6: React Device Management
+?? evidence/handson-06/20_pytest_results.png
+?? evidence/handson-06/21_npm_build_success.png
+?? evidence/handson-06/22_git_commit.png
+?? evidence/handson-06/22_git_commit.txt

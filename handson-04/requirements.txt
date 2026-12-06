@@ -1,0 +1,7 @@
+fastapi>=0.121
+uvicorn
+SQLAlchemy>=2.0,<3.0
+structlog
+pytest
+httpx
+pydantic

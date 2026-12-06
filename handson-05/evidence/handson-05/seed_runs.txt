@@ -1,0 +1,6 @@
+$ python scripts/seed_devices.py
+Inserted: 15
+Skipped: 0
+$ python scripts/seed_devices.py
+Inserted: 0
+Skipped: 15

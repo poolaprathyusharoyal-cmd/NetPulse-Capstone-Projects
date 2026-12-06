@@ -1,0 +1,14 @@
+......................                                                   [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/starlette/testclient.py:37
+  /home/pprathyu615/Desktop/capstone project/capstone project 5/Capstone-Projects/handson-05/.venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_devices.py::test_status_update
+tests/test_devices.py::test_online_to_offline_alert_creation
+tests/test_devices.py::test_no_duplicate_alert_on_repeated_offline_update
+  /home/pprathyu615/Desktop/capstone project/capstone project 5/Capstone-Projects/handson-05/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3625: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 4 warnings in 0.45s

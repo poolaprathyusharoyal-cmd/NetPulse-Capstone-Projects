@@ -1,0 +1,58 @@
+:root { font-family: "Segoe UI", Tahoma, sans-serif; color: #172033; background: #f3f6fa; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select { font: inherit; }
+button, select { cursor: pointer; }
+.app-header { min-height: 144px; background: #102a43; color: #fff; padding: 28px max(24px, calc((100vw - 1180px) / 2)); display: flex; align-items: center; justify-content: space-between; }
+.app-header h1 { margin: 2px 0 4px; font-size: 34px; letter-spacing: 0; }
+.eyebrow, .subtitle { margin: 0; }
+.eyebrow { color: #93b4d3; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; }
+.subtitle { color: #bdcde0; }
+.content { max-width: 1180px; margin: 0 auto; padding: 24px; }
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: -54px; }
+.summary-card { min-height: 112px; background: #fff; border: 1px solid #dde5ee; border-radius: 8px; padding: 20px 22px; display: flex; align-items: flex-end; justify-content: space-between; box-shadow: 0 8px 20px rgba(16, 42, 67, 0.08); border-top: 4px solid #3d7ea6; }
+.summary-card span { color: #64748b; font-weight: 700; align-self: flex-start; }
+.summary-card strong { font-size: 38px; line-height: 1; }
+.summary-card.online { border-top-color: #16875a; } .summary-card.online strong { color: #16875a; }
+.summary-card.offline { border-top-color: #c84a4a; } .summary-card.offline strong { color: #c84a4a; }
+.filter-bar { display: grid; grid-template-columns: minmax(260px, 1fr) 170px 190px auto; gap: 12px; margin: 24px 0 16px; }
+.filter-bar input, .filter-bar select { width: 100%; height: 46px; border: 1px solid #ccd6e3; border-radius: 6px; background: #fff; color: #26384a; padding: 0 12px; outline: none; }
+.filter-bar input:focus, .filter-bar select:focus, form input:focus, form select:focus { border-color: #367da8; box-shadow: 0 0 0 3px rgba(54, 125, 168, 0.12); }
+.primary-button, .clear-button, .cancel-button { height: 46px; border-radius: 6px; border: 0; padding: 0 16px; font-weight: 750; }
+.primary-button { background: #1d6f9c; color: #fff; }
+.primary-button:hover { background: #175e86; }
+.primary-button:disabled { opacity: 0.65; cursor: wait; }
+.add-button { height: 48px; min-width: 144px; }
+.add-button span { margin-right: 7px; font-size: 20px; }
+.clear-button { background: #eaf0f5; color: #36516b; border: 1px solid #cbd7e3; }
+.inventory-section { background: #fff; border: 1px solid #dde5ee; border-radius: 8px; overflow: hidden; }
+.section-heading { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid #e6ecf2; }
+.section-heading p { margin: 0 0 2px; color: #7b8da1; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.section-heading h2 { margin: 0; font-size: 20px; }
+.section-heading span { color: #718096; font-size: 13px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; height: 46px; background: #f7f9fb; color: #65778b; font-size: 12px; text-transform: uppercase; }
+th, td { padding: 13px 20px; border-bottom: 1px solid #edf1f5; }
+td { font-size: 14px; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafcfd; }
+.device-name { font-weight: 700; color: #1d3652; }
+.status-badge { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; text-transform: capitalize; }
+.status-badge i { width: 9px; height: 9px; border-radius: 50%; }
+.status-badge.online i { background: #21a66a; box-shadow: 0 0 0 3px #daf1e5; }
+.status-badge.offline i { background: #d45d5d; box-shadow: 0 0 0 3px #f7dfdf; }
+.table-state { height: 220px; display: grid; place-items: center; color: #65778b; background: #fff; }
+.error-state { color: #b33a3a; }.empty-state { height: 180px; text-align: center; color: #7b8da1; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(10, 29, 48, 0.55); display: grid; place-items: center; padding: 20px; }
+.modal { width: min(520px, 100%); background: #fff; border-radius: 8px; box-shadow: 0 24px 60px rgba(7, 27, 45, 0.28); }
+.modal-header { height: 86px; display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid #e7edf3; }
+.modal-header p { margin: 0 0 2px; color: #7b8da1; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.modal-header h2 { margin: 0; }.icon-button { width: 38px; height: 38px; border: 0; background: #edf2f6; color: #53677a; border-radius: 50%; font-size: 22px; }
+.modal form { padding: 22px 24px 24px; }.modal label { display: grid; gap: 7px; color: #46596c; font-size: 13px; font-weight: 700; }
+.modal input, .modal select { height: 44px; width: 100%; border: 1px solid #ccd6e3; border-radius: 6px; padding: 0 11px; background: #fff; outline: none; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }.modal form > label:last-of-type { margin-top: 16px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }.cancel-button { background: #fff; border: 1px solid #ccd6e3; color: #4a5e72; }
+.form-message { margin-top: 14px; border-radius: 6px; padding: 10px 12px; font-size: 13px; }.error-message { background: #fdecec; color: #a93232; }.success-message { background: #e5f5ec; color: #16744b; }
+@media (max-width: 760px) { .app-header { min-height: 132px; padding: 22px 18px; }.app-header h1 { font-size: 28px; }.summary-grid { grid-template-columns: 1fr; margin-top: -24px; }.summary-card { min-height: 86px; }.content { padding: 16px; }.filter-bar { grid-template-columns: 1fr; }.form-row { grid-template-columns: 1fr; }.add-button { min-width: 116px; }.subtitle { max-width: 180px; } }
+@media (max-width: 580px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } tbody tr { border-bottom: 1px solid #e5ebf1; padding: 8px 16px; } tbody td { border: 0; display: flex; justify-content: space-between; text-align: right; min-height: 38px; align-items: center; } tbody td::before { content: attr(data-label); color: #7b8da1; font-weight: 700; text-align: left; }.empty-state { display: block !important; padding: 70px 12px; }.empty-state::before { display: none; } }

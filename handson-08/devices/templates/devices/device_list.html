@@ -1,0 +1,91 @@
+{% extends 'devices/base.html' %}
+{% block title %}Device Inventory | NetPulse{% endblock %}
+{% block content %}
+<section class="page-heading inventory-heading">
+    <div>
+        <p class="eyebrow">NETWORK OPERATIONS</p>
+        <h1>Device inventory</h1>
+        <p class="heading-copy">Search, filter, and review registered network equipment.</p>
+    </div>
+    <a class="button button-primary" href="{% url 'admin:devices_device_add' %}">
+        <span aria-hidden="true">+</span> Add device
+    </a>
+</section>
+
+<form class="filter-panel" method="get" action="{% url 'devices:device_list' %}">
+    <div class="search-field">
+        <label for="search">Search inventory</label>
+        <input id="search" type="search" name="q" value="{{ search_query }}" placeholder="Name, ID, IP address, or location">
+    </div>
+    <div class="filter-field">
+        <label for="type">Device type</label>
+        <select id="type" name="type">
+            <option value="">All types</option>
+            {% for value, label in device_types %}
+            <option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-field">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option value="">All statuses</option>
+            {% for value, label in statuses %}
+            <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-field">
+        <label for="location">Location</label>
+        <select id="location" name="location">
+            <option value="">All locations</option>
+            {% for site in locations %}
+            <option value="{{ site }}" {% if selected_location == site %}selected{% endif %}>{{ site }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-actions">
+        <button class="button button-primary" type="submit">Apply filters</button>
+        <a class="clear-link" href="{% url 'devices:device_list' %}">Clear</a>
+    </div>
+</form>
+
+<section class="inventory-meta">
+    <h2>All devices</h2>
+    <span>{{ devices|length }} result{{ devices|length|pluralize }}</span>
+</section>
+
+<section class="table-wrap">
+    {% if devices %}
+    <table>
+        <thead>
+            <tr><th>Device ID</th><th>Device name</th><th>Type</th><th>IP address</th><th>Status</th><th>Location</th><th>Created</th></tr>
+        </thead>
+        <tbody>
+            {% for device in devices %}
+            <tr>
+                <td class="device-id">{{ device.device_id }}</td>
+                <td>{{ device.device_name }}</td>
+                <td>{{ device.device_type }}</td>
+                <td class="mono">{{ device.ip_address }}</td>
+                <td><span class="status status-{{ device.status|lower }}">{{ device.status }}</span></td>
+                <td>{{ device.location }}</td>
+                <td class="date-cell">{{ device.created_at|date:'M j, Y' }}<span>{{ device.created_at|date:'H:i' }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <span class="empty-symbol" aria-hidden="true">⌕</span>
+        <h3>{% if search_query or selected_type or selected_status or selected_location %}No matching devices{% else %}Your inventory is empty{% endif %}</h3>
+        <p>{% if search_query or selected_type or selected_status or selected_location %}Try adjusting your search or filters.{% else %}Devices added through Django Admin will appear here.{% endif %}</p>
+        {% if search_query or selected_type or selected_status or selected_location %}
+        <a class="button button-secondary" href="{% url 'devices:device_list' %}">Clear filters</a>
+        {% else %}
+        <a class="button button-secondary" href="{% url 'admin:devices_device_add' %}">Add first device</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
